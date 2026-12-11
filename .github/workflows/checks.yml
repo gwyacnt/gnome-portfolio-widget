@@ -1,0 +1,30 @@
+name: Checks
+on: [push, pull_request]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Python and JavaScript
+        run: |
+          python3 -m py_compile *.py install-extension
+          node --input-type=module --check < gnome/extension.js
+          sh -n launch
+      - name: Check synthetic data
+        run: |
+          python3 - <<'PY'
+          import json
+          from demo import panel_sample
+          from performance import modified_dietz
+          from datetime import date
+          from decimal import Decimal
+          sample = panel_sample(date(2026, 12, 8))
+          json.dumps(sample, allow_nan=False)
+          assert sample["status"] == "demo"
+          assert len(sample["holdings"]) == 3
+          assert sum(row["pnl"] for row in sample["returns"]) == sample["inception"]["pnl"]
+          mwr, net, gain = modified_dietz(date(2026, 1, 1), date(2026, 12, 31),
+                                          Decimal(1000), Decimal(1100), [])
+          assert (mwr, net, gain) == (10, 0, 100)
+          PY

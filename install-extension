@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Install the GNOME extension for the current desktop user."""
+import argparse
+import json
+import os
+import shutil
+from pathlib import Path
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--port", type=int, default=7496)
+parser.add_argument("--client-id", type=int, default=19512)
+parser.add_argument("--watchlist", type=Path)
+parser.add_argument("--demo", action="store_true")
+args = parser.parse_args()
+if not 1 <= args.port <= 65535 or args.client_id <= 0:
+    parser.error("Use a valid port and a positive client ID.")
+if args.watchlist is not None and not args.watchlist.is_file():
+    parser.error("Watchlist file does not exist.")
+
+project = Path(__file__).resolve().parent
+if not (project / ".venv/bin/python").is_file():
+    parser.error("Create the virtual environment and install requirements first.")
+data_dir = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
+source = project / "gnome"
+uuid = json.loads((source / "metadata.json").read_text())["uuid"]
+destination = data_dir / "gnome-shell/extensions" / uuid
+destination.mkdir(parents=True, exist_ok=True)
+for filename in ("extension.js", "metadata.json", "stylesheet.css"):
+    shutil.copyfile(source / filename, destination / filename)
+(destination / "config.json").write_text(json.dumps({
+    "project": str(project),
+    "port": args.port,
+    "client_id": args.client_id,
+    "demo": args.demo,
+    "watchlist": str(args.watchlist.resolve()) if args.watchlist else None,
+}))
+print(f"Installed {uuid}. Sign out and back in if GNOME has not loaded this version,")
+print(f"then run: gnome-extensions enable {uuid}")

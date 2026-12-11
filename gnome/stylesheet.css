@@ -1,0 +1,39 @@
+.ibkr-panel { spacing: 5px; }
+.ibkr-popup { min-width: 366px; spacing: 8px; padding: 14px; }
+.ibkr-header { spacing: 12px; }
+.ibkr-title { font-size: 19px; font-weight: bold; }
+.ibkr-status { font-size: 10px; color: #b6ddd6; background-color: #24413f; padding: 4px 8px; border-radius: 12px; }
+.ibkr-tabs { spacing: 4px; padding: 3px; border-radius: 10px; background-color: #171d29; }
+.ibkr-tab { color: #becadd; border-radius: 7px; padding: 6px 9px; }
+.ibkr-tab:checked { background-color: #34445b; color: #fff; }
+.ibkr-tab:hover, .ibkr-tab:focus { background-color: #3b4e68; color: #fff; }
+.ibkr-body, .ibkr-return-chart { spacing: 8px; }
+.ibkr-card-row { spacing: 8px; }
+.ibkr-card { min-width: 158px; spacing: 4px; padding: 9px; border-radius: 10px; background-color: #273346; color: #f5f8ff; }
+.ibkr-muted { color: #aab9cf; font-size: 10px; }
+.ibkr-metric { font-size: 22px; font-weight: bold; }
+.ibkr-heading, .ibkr-symbol { font-weight: bold; }
+.ibkr-action { padding: 7px 10px; border-radius: 8px; color: #afe8dc; background-color: #223832; }
+.ibkr-action:hover, .ibkr-action:focus { background-color: #30534a; color: #fff; }
+.ibkr-search { padding: 7px 9px; border-radius: 8px; background-color: #1c2535; color: #edf2fb; }
+.ibkr-search:focus { box-shadow: inset 0 0 0 1px #65d8c3; }
+.ibkr-scroll { max-height: 260px; }
+.ibkr-holdings { spacing: 4px; }
+.ibkr-holding { padding: 6px 8px; border-radius: 8px; background-color: #263145; color: #eef4ff; }
+.ibkr-holding:hover, .ibkr-holding:focus { background-color: #35465e; }
+.ibkr-holding-row { spacing: 9px; }
+.ibkr-holding-name, .ibkr-weight { spacing: 3px; }
+.ibkr-pnl { min-width: 69px; text-align: right; }
+.ibkr-positive { color: #6de6ba; }
+.ibkr-negative { color: #ff9a9f; }
+.ibkr-return-row { spacing: 6px; }
+.ibkr-period { min-width: 67px; }
+.ibkr-bar { border-radius: 3px; background-color: #1c2535; }
+.ibkr-axis { background-color: #74839b; }
+.ibkr-fill { border-radius: 3px; }
+.ibkr-fill-up { background-color: #64d9b2; }
+.ibkr-fill-down { background-color: #ff8e97; }
+.ibkr-fill-weight { background-color: #7dacf7; }
+.ibkr-results-scroll { max-height: 430px; }
+.ibkr-return-spacer { min-width: 105px; }
+.ibkr-period-pnl { min-width: 90px; text-align: right; }

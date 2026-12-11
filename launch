@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+# GTK's X11 backend allows Mutter to honor the sticky and above window hints.
+export GDK_BACKEND=x11
+if [ "${1:-}" = "--desktop" ] && [ -n "${XDG_RUNTIME_DIR:-}" ]; then
+    exec 9>"$XDG_RUNTIME_DIR/tws-portfolio-widget.lock"
+    flock -n 9 || exit 0
+fi
+exec "$project_dir/.venv/bin/python" "$project_dir/widget.py" "$@"

@@ -1,0 +1,4 @@
+{
+  "Example fund A": ["AAPL", "MSFT", "AMZN", "NVDA"],
+  "Example fund B": ["AAPL", "MSFT", "GOOGL", "META"]
+}

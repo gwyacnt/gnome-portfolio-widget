@@ -1,0 +1,7 @@
+{
+  "uuid": "gnome-portfolio-widget@local",
+  "name": "IBKR Portfolio Widget",
+  "description": "Read-only Trader Workstation portfolio and calendar returns in the GNOME top bar",
+  "shell-version": ["48"],
+  "version": 1
+}
